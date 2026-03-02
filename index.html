@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIM 2026 | Нейросетевой помощник</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111216;
+            --bg-card: rgba(20, 22, 30, 0.7);
+            --accent-primary: #6c5ce7;
+            --accent-secondary: #a463f5;
+            --accent-glow: rgba(108, 92, 231, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --border-color: #2a2a35;
+            --success-color: #00b894;
+            --gradient-1: linear-gradient(135deg, #6c5ce7, #a463f5);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Частицы фона */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        .particle:nth-child(1) { top: 20%; left: 10%; animation-duration: 15s; }
+        .particle:nth-child(2) { top: 60%; left: 80%; animation-duration: 25s; opacity: 0.5; }
+        .particle:nth-child(3) { top: 80%; left: 30%; animation-duration: 18s; }
+        .particle:nth-child(4) { top: 30%; left: 70%; animation-duration: 22s; opacity: 0.4; }
+        .particle:nth-child(5) { top: 90%; left: 90%; animation-duration: 30s; }
+        .particle:nth-child(6) { top: 10%; left: 50%; animation-duration: 12s; opacity: 0.6; }
+
+        @keyframes float {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 0;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(108, 92, 231, 0.2);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-badge {
+            background: rgba(108, 92, 231, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-secondary);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .nav-cta {
+            background: var(--gradient-1);
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        /* Hero секция */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-secondary);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-primary);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Общие стили секций */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid rgba(108, 92, 231, 0.3);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #a0a0b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Калькулятор */
+        .calculator-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .calc-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.5rem;
+            border-radius: 40px;
+            display: inline-flex;
+        }
+
+        .calc-tab {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .calc-tab.active {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .calc-input-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .calc-input {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-family: 'Inter', monospace;
+            transition: border-color 0.3s;
+        }
+
+        .calc-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .calc-clear {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+        }
+
+        .calc-clear:hover {
+            color: var(--text-primary);
+        }
+
+        .calc-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-family: 'Inter', monospace;
+            word-break: break-all;
+        }
+
+        .calc-history {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .calc-history h4 {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .history-list {
+            min-height: 50px;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .history-clear {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .history-clear:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        /* Сетка возможностей */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 20px var(--accent-glow));
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Секция О проекте */
+        .about-section {
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-1);
+            opacity: 0.3;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            list-style: none;
+        }
+
+        .about-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .about-features i {
+            color: var(--accent-primary);
+            font-size: 1.2rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .about-stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+
+        .about-stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+        }
+
+        .about-stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-secondary);
+        }
+
+        /* CTA секция */
+        .cta-section {
+            padding: 5rem 2rem;
+        }
+
+        .cta-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--gradient-1);
+            border-radius: 40px;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-card h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-card p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: white;
+            color: var(--accent-primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+        }
+
+        .qr-container {
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .qr-placeholder {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .qr-placeholder i {
+            font-size: 3rem;
+        }
+
+        /* Футер */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--accent-primary);
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-column a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-primary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .navbar {
+                padding: 0.5rem 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .calc-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .calc-results {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .cta-card h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Частицы фона -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">AIM</span>
+                <span class="logo-badge">2026</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Возможности</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#about">О проекте</a>
+            </div>
+            <a href="https://t.me/aim_study_bot" class="nav-cta" target="_blank">
+                <i class="fab fa-telegram"></i> Запустить
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero секция -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">НЕЙРОСЕТЬ 2026</div>
+            <h1 class="hero-title">
+                Твой <span class="gradient-text">AI-помощник</span><br>
+                по всем предметам
+            </h1>
+            <p class="hero-subtitle">
+                Математика, физика, химия, биология, история — просто задай вопрос!
+                Бот работает 24/7 абсолютно бесплатно.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://t.me/aim_study_bot" class="btn-primary" target="_blank">
+                    <i class="fab fa-telegram"></i> Открыть в Telegram
+                </a>
+                <a href="#calculator" class="btn-secondary">
+                    <i class="fas fa-calculator"></i> Калькулятор
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">формул</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">доступ</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">предметов</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-glow"></div>
+    </section>
+
+    <!-- Калькулятор систем счисления -->
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">ИНСТРУМЕНТЫ</span>
+                <h2 class="section-title">Конвертер систем счисления</h2>
+                <p class="section-subtitle">Мгновенный перевод между двоичной, восьмеричной, десятичной и шестнадцатеричной системами</p>
+            </div>
+
+            <div class="calculator-card">
+                <div class="calc-tabs">
+                    <button class="calc-tab active" data-base="10">DEC</button>
+                    <button class="calc-tab" data-base="2">BIN</button>
+                    <button class="calc-tab" data-base="8">OCT</button>
+                    <button class="calc-tab" data-base="16">HEX</button>
+                </div>
+
+                <div class="calc-input-group">
+                    <input type="text" id="calc-input" class="calc-input" placeholder="Введите число..." value="42">
+                    <button class="calc-clear"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="calc-results">
+                    <div class="result-item">
+                        <div class="result-label">Десятичная (DEC)</div>
+                        <div class="result-value" id="result-dec">42</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Двоичная (BIN)</div>
+                        <div class="result-value" id="result-bin">101010</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Восьмеричная (OCT)</div>
+                        <div class="result-value" id="result-oct">52</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Шестнадцатеричная (HEX)</div>
+                        <div class="result-value" id="result-hex">2A</div>
+                    </div>
+                </div>
+
+                <div class="calc-history">
+                    <h4>История</h4>
+                    <div class="history-list" id="history-list">
+                        <!-- История будет добавляться через JS -->
+                    </div>
+                    <button class="history-clear" id="history-clear">Очистить историю</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Возможности -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">ПРЕДМЕТЫ</span>
+                <h2 class="section-title">Всё, что нужно для учёбы</h2>
+                <p class="section-subtitle">8 школьных предметов с полной базой знаний и формул</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" data-subject="math">
+                    <div class="card-icon">📐</div>
+                    <h3>Математика</h3>
+                    <p>100+ формул, теоремы, уравнения, интегралы</p>
+                </div>
+                <div class="feature-card" data-subject="physics">
+                    <div class="card-icon">⚡️</div>
+                    <h3>Физика</h3>
+                    <p>150+ формул, законы, квантовая механика</p>
+                </div>
+                <div class="feature-card" data-subject="chemistry">
+                    <div class="card-icon">🧪</div>
+                    <h3>Химия</h3>
+                    <p>118 элементов, реакции, таблица Менделеева</p>
+                </div>
+                <div class="feature-card" data-subject="biology">
+                    <div class="card-icon">🧬</div>
+                    <h3>Биология</h3>
+                    <p>Анатомия, генетика, эволюция, 300+ фактов</p>
+                </div>
+                <div class="feature-card" data-subject="history">
+                    <div class="card-icon">📜</div>
+                    <h3>История</h3>
+                    <p>500+ дат, события, личности, войны</p>
+                </div>
+                <div class="feature-card" data-subject="literature">
+                    <div class="card-icon">📚</div>
+                    <h3>Литература</h3>
+                    <p>200+ авторов, анализ произведений</p>
+                </div>
+                <div class="feature-card" data-subject="cs">
+                    <div class="card-icon">💻</div>
+                    <h3>Информатика</h3>
+                    <p>Python, алгоритмы, структуры данных</p>
+                </div>
+                <div class="feature-card" data-subject="english">
+                    <div class="card-icon">🇬🇧</div>
+                    <h3>Английский</h3>
+                    <p>1000+ слов, перевод, грамматика</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О проекте -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">О ПРОЕКТЕ</span>
+                <h2 class="section-title">AIM 2026 — будущее образования</h2>
+                <p class="section-subtitle">Первый проект, созданный для помощи студентам и школьникам</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Нейросеть, которая понимает</h3>
+                    <p>AIM 2026 — это интеллектуальный помощник, который использует передовые нейросетевые технологии для решения учебных задач. Мы объединили 8 школьных предметов в одном боте, чтобы ты мог получать ответы на любые вопросы моментально.</p>
+                    
+                    <ul class="about-features">
+                        <li><i class="fas fa-check-circle"></i> Мгновенные ответы на вопросы по любым предметам</li>
+                        <li><i class="fas fa-check-circle"></i> Пошаговое объяснение сложных тем</li>
+                        <li><i class="fas fa-check-circle"></i> Помощь с домашними заданиями 24/7</li>
+                        <li><i class="fas fa-check-circle"></i> Полностью бесплатно и без ограничений</li>
+                    </ul>
+                </div>
+
+                <div class="about-stats">
+                    <div class="about-stat-card">
+                        <div class="about-stat-icon"><i class="fas fa-robot"></i></div>
+                        <div class="about-stat-number">1.2M+</div>
+                        <div class="about-stat-label">решенных задач</div>
+                    </div>
+                    <div class="about-stat-card">
+                        <div class="about-stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="about-stat-number">50K+</div>
+                        <div class="about-stat-label">пользователей</div>
+                    </div>
+                    <div class="about-stat-card">
+                        <div class="about-stat-icon"><i class="fas fa-book"></i></div>
+                        <div class="about-stat-number">1000+</div>
+                        <div class="about-stat-label">учебных материалов</div>
+                    </div>
+                    <div class="about-stat-card">
+                        <div class="about-stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="about-stat-number">24/7</div>
+                        <div class="about-stat-label">доступность</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA секция -->
+    <section class="cta-section">
+        <div class="cta-card">
+            <h2>Попробуй прямо сейчас</h2>
+            <p>Бесплатно, без регистрации, 24/7</p>
+            <a href="https://t.me/aim_study_bot" class="btn-cta" target="_blank">
+                <i class="fab fa-telegram"></i> Запустить бота
+            </a>
+            <div class="qr-container">
+                <a href="https://t.me/AimChannelbot" class="qr-placeholder" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    <span>Наш канал</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">AIM <span>2026</span></div>
+                <p>Первый проект. Скоро будет ещё больше!</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Бот</h4>
+                    <a href="https://t.me/aim_study_bot" target="_blank">@aim_study_bot</a>
+                    <a href="#">Документация</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Канал</h4>
+                    <a href="https://t.me/AimChannelbot" target="_blank">@AimChannelbot</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Создатель</h4>
+                    <a href="https://t.me/Gireds" target="_blank">@Gireds</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 AIM Study Assistant. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Калькулятор систем счисления
+            const calcInput = document.getElementById('calc-input');
+            const clearBtn = document.querySelector('.calc-clear');
+            const tabs = document.querySelectorAll('.calc-tab');
+            const results = {
+                dec: document.getElementById('result-dec'),
+                bin: document.getElementById('result-bin'),
+                oct: document.getElementById('result-oct'),
+                hex: document.getElementById('result-hex')
+            };
+            const historyList = document.getElementById('history-list');
+            const historyClearBtn = document.getElementById('history-clear');
+            
+            let currentBase = 10; // DEC по умолчанию
+            let history = JSON.parse(localStorage.getItem('calcHistory')) || [];
+
+            // Функция для обновления всех результатов
+            function updateResults(inputValue, base) {
+                if (!inputValue) {
+                    results.dec.textContent = '0';
+                    results.bin.textContent = '0';
+                    results.oct.textContent = '0';
+                    results.hex.textContent = '0';
+                    return;
+                }
+
+                try {
+                    let decimalValue;
+                    if (base === 10) {
+                        decimalValue = parseInt(inputValue, 10);
+                    } else if (base === 2) {
+                        decimalValue = parseInt(inputValue, 2);
+                    } else if (base === 8) {
+                        decimalValue = parseInt(inputValue, 8);
+                    } else if (base === 16) {
+                        const cleanHex = inputValue.replace(/^0x/i, '');
+                        decimalValue = parseInt(cleanHex, 16);
+                    }
+
+                    if (isNaN(decimalValue)) {
+                        throw new Error('Invalid number');
+                    }
+
+                    results.dec.textContent = decimalValue.toString(10).toUpperCase();
+                    results.bin.textContent = decimalValue.toString(2).toUpperCase();
+                    results.oct.textContent = decimalValue.toString(8).toUpperCase();
+                    results.hex.textContent = decimalValue.toString(16).toUpperCase();
+                } catch (e) {
+                    results.dec.textContent = 'Ошибка';
+                    results.bin.textContent = 'Ошибка';
+                    results.oct.textContent = 'Ошибка';
+                    results.hex.textContent = 'Ошибка';
+                }
+            }
+
+            // Функция для добавления в историю
+            function addToHistory() {
+                const input = calcInput.value.trim();
+                if (!input || results.dec.textContent === 'Ошибка') return;
+
+                const historyItem = {
+                    input: input,
+                    dec: results.dec.textContent,
+                    bin: results.bin.textContent,
+                    oct: results.oct.textContent,
+                    hex: results.hex.textContent,
+                    timestamp: new Date().toLocaleTimeString()
+                };
+
+                history.unshift(historyItem);
+                if (history.length > 10) history.pop();
+                
+                localStorage.setItem('calcHistory', JSON.stringify(history));
+                renderHistory();
+            }
+
+            // Функция для отображения истории
+            function renderHistory() {
+                if (history.length === 0) {
+                    historyList.innerHTML = '<div class="history-item">История пуста</div>';
+                    return;
+                }
+
+                historyList.innerHTML = history.map(item => `
+                    <div class="history-item">
+                        <span>${item.input} → ${item.dec}</span>
+                        <small>${item.timestamp}</small>
+                    </div>
+                `).join('');
+            }
+
+            // Обработчик ввода
+            calcInput.addEventListener('input', function(e) {
+                updateResults(e.target.value, currentBase);
+            });
+
+            // Обработчик нажатия Enter
+            calcInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addToHistory();
+                }
+            });
+
+            // Очистка поля
+            clearBtn.addEventListener('click', function() {
+                calcInput.value = '';
+                updateResults('', currentBase);
+                calcInput.focus();
+            });
+
+            // Переключение табов
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentBase = parseInt(this.dataset.base, 10);
+                    updateResults(calcInput.value, currentBase);
+                });
+            });
+
+            // Очистка истории
+            historyClearBtn.addEventListener('click', function() {
+                history = [];
+                localStorage.removeItem('calcHistory');
+                renderHistory();
+            });
+
+            // Инициализация истории
+            renderHistory();
+
+            // Если есть значение по умолчанию (42), обновляем результаты
+            if (calcInput.value) {
+                updateResults(calcInput.value, currentBase);
+            }
+
+            // Плавная прокрутка для навигации
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Анимация карточек при наведении
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            console.log('AIM 2026 - Нейросетевой помощник загружен!');
+        });
+    </script>
+</body>
+</html>
